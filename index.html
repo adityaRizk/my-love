@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Raisyah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="sass.css"> -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+<body>
+    <!-- <audio controls loop hidden> 
+        <source src="w3e.m4a" type="audio/ogg">
+    </audio> -->
+    
+    <div id="popup-container" >
+        <div id="popup-content">
+            <audio id="myAudio" src="w3e.m4a" autoplay loop hidden></audio>
+            <button onclick="closePopup()" class="button" id="heart"></button>
+        </div>
+    </div>
+    <!-- <p style="z-index: 100;">asd</p> -->
+    <div class="container">
+        <div class="word">
+            <h1 class="ucapan" id="typed-text"></h1>
+        </div>
+        
+        <div class="kue">
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            <h1 class="cantik">Cake for the most kind, beautifull, patient, pretty, lovely and good person in the W❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️RLD >//////////<</p>
+        </div>
+
+        <div class="photo">
+            <div class="imeg">
+                <div class="cancan">
+                    <h1>i-i-iniii apaa???? cantik bangetttt???!!</h1>
+                    <img src="love.jpg" alt="" width="300px">
+                </div>
+            </div>
+
+            <div class="container3">
+                <img class="pf" src="r1.jpg">
+                <img class="pf" src="r2.jpg">
+                <img class="pf" src="r3.jpg">
+                <img class="pf" src="r4.jpg">
+                <img class="pf" src="r9.jpg">
+                <img class="pf" src="r6.jpg">
+                <img class="pf" src="r7.jpg">
+                <img class="pf" src="r8.jpg">
+                <img class="pf" src="r10.jpg">
+                <!-- <img class="pf" src="r10.jpg">
+                <img class="pf" src="r11.jpg">
+                <img class="pf" src="r12.jpg"> -->
+            </div>
+
+        </div>
+
+        <div class="letter">
+        <label>
+            <div class="heart">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Love_Heart_SVG.svg" width="100" />
+            </div>
+            <input id="messageState" type="checkbox" style="display: none;" />
+        </label>
+
+        <div class="message">
+            <h1>ALOOOOOOOO ISAHHHHHHHHH</h1>
+            <p>Selamat ulang tahun Raisyahhhhh, di hari yang spesial ini 
+                semoga segala yang kamu impikan, inginkan, dan harapan kamu bisa tercapai semua yaaaaa,
+                aku juga pingin ngingetin kamu untuk semangat teruss yawww kedepannya, meskipun ada hari yang buruk
+                dan buat kamu sedihhh tak bolehh nyerahhh harus kuatt, dan aku pingin kamu tau dimanapun kamu berada
+                dan bagaimanapun kondisi kita saat nanti aku akan selalu support dan ada buat kamu, soooo if you need 
+                support or boost just text Meeee ottayy??
+                
+                once again happy birthdayyyyy <span style="color: whitesmoke; ">my lovee</span> Raisyahhhhhh, hope the best for you<span style="color: whitesmoke;">I love you</span>
+            </p>
+        </div>
+        
+    </div>
+
+        
+
+    <script>
+    // audioElement.play();
+    // DelayNode
+    function typeWriter(text, element, speed = 100) {
+        let i = 0;
+        function _type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(_type, speed);
+            }
+        }
+        _type();
+    }
+
+    // Contoh penggunaan:
+    const el = document.getElementById("typed-text");
+    const teks = "Cieeee ada yang ulang tahunn, Happyyy birthdayyyyy Siti Raisyahhhhh Ramadhina xixixixi >///<, In your`e sepcial day I hope you always get a good things Amiiiin";
+    function closePopup() {
+        document.getElementById('popup-container').style.display = 'none'; // Sembunyikan pop-up saat tombol diklik
+        document.getElementById('myAudio').play(); // Pastikan audio diputar
+        typeWriter(teks, el, 90);
+        // opsional: hentikan audio saat pop-up ditutup
+        // document.getElementById('myAudio').pause();
+    }
+
+
+    // Letter
+    $(function() {
+      $(".letter #messageState").on("change", function() {
+        const $letter = $(this).closest(".letter");
+        const $message = $letter.find(".message");
+        const $heart = $letter.find(".heart");
+
+        $message.removeClass("openNor closeNor");
+        $heart.removeClass("openHer closeHer");
+        if ($(this).is(":checked")) {
+          $message.addClass("openNor");
+          $heart.addClass("openHer");
+          console.log("Opening message");
+        } else {
+          $message.addClass("closeNor");
+          $heart.addClass("closeHer");
+          console.log("Closing message");
+        }
+      });
+
+      $(".letter .message").on("animationend webkitAnimationEnd oAnimationEnd MSAnimationEnd", function() {
+        console.log("Message animation end");
+      });
+
+      $(".letter .heart").on("animationend webkitAnimationEnd oAnimationEnd MSAnimationEnd", function() {
+        console.log("Heart animation end");
+      });
+    });
+    </script>
+</body>
+</html>
